@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "go-study/proto";
+
+// ユーザーサービス定義
+service UserService {
+  // ユーザーの作成
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  
+  // ユーザーの取得
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  
+  // ユーザーの更新
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  
+  // ユーザーの削除
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+  
+  // ユーザー一覧の取得
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+}
+
+// ユーザー情報
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  int32 age = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+// ユーザー作成リクエスト
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  int32 age = 3;
+}
+
+// ユーザー作成レスポンス
+message CreateUserResponse {
+  User user = 1;
+  string message = 2;
+}
+
+// ユーザー取得リクエスト
+message GetUserRequest {
+  string id = 1;
+}
+
+// ユーザー取得レスポンス
+message GetUserResponse {
+  User user = 1;
+  string message = 2;
+}
+
+// ユーザー更新リクエスト
+message UpdateUserRequest {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  int32 age = 4;
+}
+
+// ユーザー更新レスポンス
+message UpdateUserResponse {
+  User user = 1;
+  string message = 2;
+}
+
+// ユーザー削除リクエスト
+message DeleteUserRequest {
+  string id = 1;
+}
+
+// ユーザー削除レスポンス
+message DeleteUserResponse {
+  string message = 1;
+}
+
+// ユーザー一覧取得リクエスト
+message ListUsersRequest {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+// ユーザー一覧取得レスポンス
+message ListUsersResponse {
+  repeated User users = 1;
+  int32 total = 2;
+  string message = 3;
+}

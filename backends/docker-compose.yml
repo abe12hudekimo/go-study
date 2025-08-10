@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Redis サービス
+  redis:
+    image: redis:7-alpine
+    container_name: go-study-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - go-study-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # バックエンドサービス（開発用）
+  backend:
+    build:
+      context: ./backends
+      dockerfile: Dockerfile
+    container_name: go-study-backend
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./backends:/app
+      - /app/vendor
+    environment:
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - REDIS_DB=${REDIS_DB:-0}
+      - SERVER_PORT=${SERVER_PORT:-50051}
+      - ENV=${ENV:-development}
+      - LOG_LEVEL=${LOG_LEVEL:-debug}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - go-study-network
+    command: go run cmd/server/main.go
+
+volumes:
+  redis_data:
+
+networks:
+  go-study-network:
+    driver: bridge

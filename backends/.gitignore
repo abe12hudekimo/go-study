@@ -1,0 +1,181 @@
+# ========================================
+# Go Study - gRPC, Redis, Docker Compose
+# .gitignore ファイル
+# ========================================
+
+# ========================================
+# Go言語関連
+# ========================================
+
+# バイナリファイル
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# テスト用バイナリ
+*.test
+
+# 出力ディレクトリ
+bin/
+dist/
+build/
+
+# Go workspace file
+go.work
+
+# ========================================
+# 依存関係
+# ========================================
+
+# Go modules
+vendor/
+
+# ========================================
+# 環境変数・設定ファイル
+# ========================================
+
+# 環境変数ファイル（機密情報を含む）
+.env
+.env.local
+.env.production
+.env.staging
+
+# 設定ファイル（機密情報を含む可能性）
+config.local.yaml
+config.local.yml
+config.production.yaml
+config.production.yml
+
+# ========================================
+# ログファイル
+# ========================================
+
+# ログファイル
+*.log
+logs/
+log/
+
+# ========================================
+# 一時ファイル
+# ========================================
+
+# 一時ファイル
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# エディタ設定
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ========================================
+# OS関連
+# ========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ========================================
+# Docker関連
+# ========================================
+
+# Docker volumes
+docker-volumes/
+data/
+
+# ========================================
+# プロトコルバッファー関連
+# ========================================
+
+# 生成されたGoファイル
+*.pb.go
+proto/*.pb.go
+
+# ========================================
+# テスト関連
+# ========================================
+
+# テストカバレッジ
+coverage.out
+coverage.html
+coverage.xml
+
+# テスト用データ
+testdata/
+*.testdata
+
+# ========================================
+# その他
+# ========================================
+
+# バックアップファイル
+*.bak
+*.backup
+*.old
+
+# 圧縮ファイル
+*.zip
+*.tar.gz
+*.rar
+
+# ドキュメント生成
+docs/generated/
+api-docs/
+
+# ========================================
+# 開発環境固有
+# ========================================
+
+# ローカル開発用
+local/
+dev/
+development/
+
+# デバッグファイル
+debug/
+*.debug
