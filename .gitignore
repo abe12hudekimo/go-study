@@ -1,0 +1,70 @@
+# ========================================
+# Go Study Project - Root .gitignore
+# ========================================
+
+# 環境変数ファイル（機密情報を含む）
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+
+# Go言語関連
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+bin/
+dist/
+build/
+go.work
+vendor/
+
+# ログファイル
+*.log
+logs/
+log/
+
+# 一時ファイル
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# エディタ設定
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS関連
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker関連
+docker-volumes/
+data/
+
+# テスト関連
+coverage.out
+coverage.html
+coverage.xml
+testdata/
+*.testdata
+
+# その他
+*.bak
+*.backup
+*.old
+*.zip
+*.tar.gz
+*.rar
